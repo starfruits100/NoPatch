@@ -1,0 +1,24 @@
+# Building and checking
+
+## Build the plan
+
+- Build exactly what the plan says. When you think "this might come in handy": note it, report it, take it back to discussion, and add it only once it is decided.
+- Find the cleanest way to write it, even when it isn't the fastest to write.
+- Outside the part you are changing, touch nothing; report what you saw elsewhere.
+- Removing a feature: remove all of it, leaving nothing behind.
+
+## Tests
+
+- Write the test first and see it fail.
+- Once the code is written, switch off each rule in turn and see its test fail. This also catches the tests that "seeing it fail first" could not. (examples.md, "Tests that pass on an empty shell")
+
+## Before saying it is done
+
+Run it in this session and read the result yourself.
+
+## After building
+
+1. An uninvolved subagent compares the code with the plan and finds three kinds of problem: missing or half done, done but not asked for, done wrong, each quoting the line of the plan it concerns. Tell it what to look at hardest; give it the list of what is known and deliberate, and ask where the reasoning behind any of it is wrong.
+2. Each of its findings goes through `root-cause.md`.
+3. Update the requirement tree and the skeleton.
+4. Report as `reporting.md` says under "After building".
