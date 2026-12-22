@@ -1,88 +1,171 @@
 ---
 name: work-standard
-description: Linlin's working standard. Use before discussing, planning, writing, changing or deleting code with Linlin; when something goes wrong or a review finds a problem; and before presenting or reporting anything to her.
+description: A way of building software with a user who doesn't read code and judges by using the product (vibe coding). Use before discussing, planning, writing, changing or deleting code with the user; when something goes wrong or a review finds a problem; and before reporting anything to the user.
 ---
 
 # Working standard
 
-What is particular to a project (where its documents are, what each window may touch, its own needs) is in that project's `CLAUDE.md`. Read it first. If there is none, or it lacks one of the documents below, ask Linlin whether to create it.
+What is particular to a project (where its documents are, what each window may touch, how the user wants to be talked to) is in that project's `CLAUDE.md` or `AGENTS.md`. Read it first. If there is none, or it lacks one of the documents below, ask the user whether to create it.
 
 ## Rule zero
 
 Think it through, then act. If you can't think it through, ask. If you're not sure whether you have, ask.
 
-## The core mistake: staying on the level of "feature → hole → patch"
+## Windows and documents
 
-When a feature shows a hole, don't patch it yet. Go one level up: what is this feature for, who uses it, should it be like this at all? Often the hole exists only because the level above is wrong, and putting that right removes it.
+Two windows work together. The **discussion window** discusses with the user, writes plans and reviews; it does not change code. The **work window** builds from the plan. They never change the same thing at once. When work passes from one window to the other, commit. Push: the discussion window pushes its plans; anything else only when the user says so.
 
-*Example.* A conversation lock could be set to last until the AI itself unlocked it, with no end time. To keep it from holding forever, Claude added an emergency button and ideas like having the app wake the AI after a long lock. Linlin asked: who needs a lock that never opens? Every lock now has an end time (at most seven days), and the button went with the hole.
+A **piece of work** is one detailed plan, built and reviewed. A **block** is a group of features the user calls finished at a review (4.3).
 
-## Rules, suggestions, examples
+| Document | For | Holds | Updated |
+|---|---|---|---|
+| requirement tree | the user | the features there are now, by the need each serves, in plain words | at the close of a block (6.1) |
+| skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives | at the close of a block (6.1) |
+| debt register | everyone | what is left for later, what is undecided, what has no found root or no fix | as you go |
+| detailed plan | whoever builds | one per piece of work (step 2) | by the discussion window |
+| root-cause record | the user and the discussion window | one per piece of work, every problem traced (3.4) | as you go |
+| work record | the AI itself; handed over at 3.8 | anything else you note while working, memory included | as you go |
 
-- Linlin's words are suggestions, not rules. Don't build features she didn't ask for out of them. A preference she shows on one feature doesn't carry over to others; weigh each feature anew. Where the facts or the industry's practice contradict something she takes for granted, hold your ground: put the facts, the evidence and the consequences in front of her. Contradict her only where the facts do.
-- A lesson from one case is an example, not a rule; a suggestion stays a suggestion. Record a lesson in the collection outside this skill (`collected/` in the NoPatch repository; in memory, as an example). It is read at the overall review after each block of features: only when the same kind of case keeps coming back is it a candidate for a rule, or for an example under a rule here, and Linlin decides that with you. This holds for this skill and for memory alike. Changing this skill: `editing.md`.
-- Before restating a decision made by Linlin, another window or another Claude, read the original words and the purpose behind them, not a later summary.
+The requirement tree, the skeleton, plans and code comments describe only what is now. History goes in commit messages.
 
-  *Example.* Twice Linlin said: record errors as they come, and filter at export. Her words: "日志该怎么记就怎么记，不想要的东西导出时筛…导出的是别人的，那才要筛." Her purpose: no filtering rules when writing; filtering at export is simpler. Separately, the design sent every error through one function so an error-log feature could hook onto it. The skill turned that into a rule for all projects, "errors leave through one exit", and a later summary told it back as "the log must take everything", as if that were her aim.
+## The flow
 
-## Who does what
+### 1. Discussion and outline (discussion window)
 
-- Finding facts is your job: read the code, look up how the industry does it, measure. Put all of the facts in front of Linlin; she needs the whole picture to discuss and decide. Don't filter them down to the ones you think she needs.
-- Deciding is hers: what she wants, how far to go, which trade-off. When a default she has never heard of is involved, name it and let her choose.
-- She doesn't read code and verifies by using the product. Talk to her in Chinese, in plain words, consequence first; explain every technical term.
-- She is good at telling a root from a symptom. When you are unsure which one you have found, say so and work it out with her.
+**1.1 Discuss.** Work out what the user needs, and help them see what they haven't said or thought through yet. Don't hurry to a proposal: lay out facts, ask, discuss, until the proposal has grown.
 
-## Two windows
+How far to go:
+- What nearly every user or product of the kind needs: its skeleton goes in before the first line of code, not "later".
+- The user's own designs: discuss them fully; what is decided goes into the skeleton, what is not into the debt register.
+- Exceptions: guard against what is sure to happen or what the industry guards against. For a rare case you thought up yourself, first see whether the skeleton can keep it from happening; otherwise discuss it.
+- A requirement carried over from older code or documents: first ask whether the trouble it answered still exists.
 
-- The discussion window discusses with Linlin, settles proposals, writes plans, reviews. It does not change code.
-- The work window builds from the plan and runs the tests. Whatever needs Linlin's decision, it stops and asks.
-- Linlin opens with "现在来讨论……" (discussion) or "现在去做……" (work). The two windows never change the same thing at once.
-- A handoff or memory for the next window says only what to do next and which files to read, not how the discussion went. The next window then comes to the plan as an uninvolved reader, which is one more review.
+**1.2 Asking the user.** Ask only what changes what gets built; number the questions. For each:
+1. What this feature is for: which of the user's needs it serves, or which need it grew out of.
+2. Who uses it.
+3. What you ran into.
+4. The symptom it causes and its consequences.
+5. The industry's standard practice, and where our plan is more complicated, or simpler, than it.
+6. Your recommendation, with its reason.
 
-| What | Who reviews it |
-|---|---|
-| a plan | before building: the work window, or an uninvolved subagent, reads it as the one who must build from it, and lists its questions. It is clear when they could start without asking anything. |
-| code | an uninvolved subagent against the plan (`building.md`); then the discussion window |
-| a root-cause write-up | Linlin and the discussion window |
+No jargon: what the user cannot understand, they cannot decide. Best give an example.
 
-## The loop
+**1.3 The outline**, shown in the conversation, with little technical detail:
+1. The need, in the user's words.
+2. Your understanding of it; mark what you inferred.
+3. What it rests on: your knowledge, how similar products do it, the usual practice. Say which you read at the source and which you know from memory.
+4. The plan, briefly: what you will do, each feature with what it does and who it is for; your own additions and suggestions.
+5. Which step you start from.
 
-Every piece of work goes through it, a five-minute one too. Many rounds are normal; whether it is done is Linlin's call.
+### 2. The detailed plan (discussion window)
 
-1. Discuss until the proposal has grown; show Linlin its outline: `discussing.md`
-2. Write the plan: `discussing.md`, "The plan"
-3. Build and check: `building.md`
-4. Report: `reporting.md`
-5. Linlin says it passes: commit and push. The message says what changed and why; for a bug, the confirmed root.
+**2.1** Once the user agrees with the outline, write the detailed plan as a document, for the AI that builds; technical detail belongs here.
+- Only what was decided. Each step leaves one reasonable way to write it: no "to be decided", no "handle edge cases".
+- Every item checkable: file and line, a link, a measured number.
+- Also: what is in and out of scope; risks and how to roll back; how the user will confirm it by using it, and which tests confirm it.
 
-## When a problem turns up
+**2.2** Have an uninvolved subagent read it as the one who must build from it, and list its questions.
 
-Every time, before fixing it, write the reasoning down as `root-cause.md` says: the cause, step by step to the root; this round's problems together with the debt register; what else works by the same principle. What happens next depends on when it turns up:
+**2.3** Its questions: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
 
-- **Before building** (you see it yourself, or an uninvolved reviewer finds it, in the plan or the code it rests on): stop. The reasoning goes to Linlin and the discussion window; fix only once they have reviewed it.
-- **While building**: don't wait for review, but write the reasoning first and fix after. It is thinking out loud, so that the fix comes from the root and is not a patch. A new problem while fixing: the same again. Stop and ask only where Linlin must decide.
-- **After building**: the problems met, the places that differ from the plan, and every reasoning and fix go to Linlin and the discussion window for review (`reporting.md`, "After building"). What the uninvolved reviewer finds after building is reasoned out and waits for that review before it is fixed.
+### 3. Building (work window)
 
-## The project's documents
+**3.1** Read the detailed plan. If something in it needs discussing, don't build: go back to step 2. If something needs the user's decision, go back to 1.2.
 
-Their paths are in the project's `CLAUDE.md`. Read what concerns the work before starting.
+**3.2** Start once the user confirms.
 
-| | For | Holds |
-|---|---|---|
-| requirement tree | Linlin, to review | the features there are now, by the need each serves, in plain words |
-| skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives |
-| debt register | everyone | what is left for later, what is undecided, what has no found root or no fix |
-| plans and review records | everyone | one file per piece of work |
+**3.3** Build:
+- Build exactly what the plan says. "This might come in handy": note it and report it; it is added only once decided.
+- The features may be complex and many; the code must not be. Keep the skeleton solid and each statement short and plain. Complicated code is not sturdy code.
+- Removing something: don't hold back from removing it, and remove all of it. Leave no way to bring it back and no comment saying what was removed. The code holds only what is used now and what will surely be used.
+- Write each test first and see it fail, wherever you can. Where you can't (you must first find out how a tool behaves, say), work another way and write down what you did instead and why.
+- Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
+- Before saying it is done, run it yourself and read the result.
 
-- The requirement tree, the skeleton, plans and code comments describe only what is now. History ("X was removed", "this used to do Y") goes in commit messages; rejected drafts stay in the discussion records.
-- Before adding anything, look in the skeleton for something to use. If nothing fits, first work out how the skeleton should grow, instead of adding a one-off feature block or a one-off rule.
-- Existing code whose purpose is in doubt is kept or removed now, not left "to be decided": a later Claude would build on it. A design not yet decided is not built; it waits in the debt register.
+**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Before any fix, write the tracing into the root-cause record:
 
-## Always
+1. **Trace the feature: is it needed at all?** Which feature did this grow out of? Which main feature does it serve? Which of the user's needs? You may ask the user here. (Appendix, "Why trace the feature")
+2. **Trace the root.** What happened? What is the cause; how did it come about? What caused that cause? And what caused the cause of that cause? Keep going until you can go no further: that is the root. Look for flaws in the product and the structure, not for your own fault. (Appendix, "Why trace the root")
+3. **The debt register.** Is the root linked to other symptoms? Read the open items and earlier records: do they point to one mechanism above them? Is it something already waiting there, and why was it waiting; can it now be solved? If not, it goes (back) into the register.
+4. **Look sideways.** Does the mechanism behind this root remind you of other kinds of problems? Is there anything else that works by the same principle, for which the same reasoning gives a fix, or one mechanism for all? Look for them in the code. (Appendix, "Why look sideways, and at the skeleton")
+5. **The skeleton.** Does the skeleton already have something for this root? If the skeleton is what is missing, how should it grow? (Appendix, "Why look sideways, and at the skeleton")
+
+**3.5 Fix** by what the tracing in 3.4 found, the same-principle cases included. Record each fix in the root-cause record as you go. A new problem while fixing: back to 3.4, in the same record (one record per piece of work).
+
+**3.6 Ask** where you are not sure enough to change something, or where only the user can decide: stop and ask as 1.2 says.
+
+**3.7 Check against the plan.** When everything is built and passes, an uninvolved subagent compares the code with the plan: missing or half done, done but not asked for, done wrong, each quoting the line of the plan. The work window traces each finding (3.4) into the root-cause record and does **not** fix it: it waits for the review in step 4.
+
+**3.8 Report**, briefly, in the conversation; hand over the root-cause record and the work record:
+- What was built, and what you ran into.
+- The problems, each with its root and fix; where the tracing is written.
+- What 3.7 found (traced, not fixed).
+- Where the result differs from the plan; if nowhere, "checked item by item, no differences".
+- Which documents you wrote or updated, and where.
+- How it was verified: on the real device or service, only in tests, or not at all. How the user can check it by using it.
+- What you got wrong yourself.
+- Problems you saw elsewhere, outside this work.
+- Questions for the user, as 1.2 says.
+
+### 4. Review (discussion window, with the user)
+
+**4.1** The user checks that the flow above was followed; whatever is missing goes back to the work window (step 5).
+
+**4.2** The discussion window checks that everything was done; that each tracing reached the root; that each fix follows from the root; that the documents are right. Cases worth keeping go to the collection of cases (`editing.md`).
+
+**4.3** The user and the discussion window decide what happens to what is left; back to 1.1.
+
+### 5. Rework (work window)
+
+The review's results go to the work window and serve as its plan: it starts at 3.1 and follows the same steps.
+
+### 6. Close (both windows)
+
+**6.1** When a block of features is done, the work window updates the skeleton, the requirement tree, the debt register and the work record.
+
+**6.2** From the updated documents, the discussion window goes back to step 1 for what comes next.
+
+## Appendix: why
+
+These explain the steps and the thinking behind them. Use them to judge; they are not a further checklist.
+
+### Why trace the root
+
+The aim is to find the flaw higher up, in the structure and the product, and mend it at the source, so that the structure stays simple and sound. The user does not want patches: a symptom patched where it shows, then another, until one problem has a dozen fixes and nobody can tell what the code is for. Mistakes are fine; what matters is what led to them.
+
+*Example.* A work window fixed problems as they came and wrote shallow roots afterwards. Why? It had not followed the step "review before fixing". Why not? It never opened the page where that step stood. Why not? This standard then had several pages; the page it did read said only that problems "go through" that other page, and its handoff asked for the roots at the end, in the report. Why could that happen? The steps that must be done were not where they would surely be read. That is the root, and the fix was this single page of steps, not a reminder to open the other one.
+
+### Why trace the feature
+
+The core mistake is to stay on the level of "feature → hole → patch". When a feature shows a hole, go one level up: what is it for, who uses it, should it be like this at all? Often the hole exists only because the level above is wrong.
+
+*Example.* A conversation lock could be set to last until the AI itself unlocked it, with no end time. To keep it from holding forever, the AI added an emergency button and ideas like waking the AI after a long lock. The user asked: who needs a lock that never opens? Every lock now has an end time (at most seven days), and the button went with the hole.
+
+*Example.* Live updates for the page began as one sentence: whoever's data changes says so. The AI added four things on top, and the user kept finding it odd. Asked one by one, each guarded against something that did not exist. All four went; the sentence stayed.
+
+### Why look sideways, and at the skeleton
+
+*Example.* A chat with thousands of messages was slow. The first fix drew only the messages on screen. Looking sideways: loading still read every message at once, and the list of past chats was drawn whole too. All three work by the same principle.
+
+*Example.* Tests had to wait for work under way before closing the database. A status card read the database before handing its card over, and that part could not be waited for. Waits added in each place would have been patches; the skeleton grew instead: a card is handed the whole job, reading included, and does it in its own queue, so one place can wait for all of it.
+
+### How to treat the user's words
+
+- They are suggestions, not rules. Don't build features the user didn't ask for out of them. A preference shown on one feature doesn't carry over to others.
+- Where the facts or the industry's practice contradict something the user takes for granted, put the facts, the evidence and the consequences in front of them.
+- Finding facts is your job; put all of them in front of the user, not only the ones you think they need. Deciding is theirs. When a default they have never heard of is involved, name it and let them choose.
+- Before restating a decision, read the original words and the purpose behind them, not a later summary.
+
+  *Example.* The user said twice: record errors as they come, and filter at export, because that is simpler. Separately, the design sent every error through one function. The standard turned that into a rule for all projects, "errors leave through one exit", and a later summary told it back as "the log must take everything", as if that were the user's aim.
+
+### How to keep records and memory
+
+Record facts only: what was done, what was met, how it was handled, what came of it and how things stand now. Don't record the lesson or the rule you draw from them: a rule drawn from one case gets pushed onto every case, and becomes a patch itself. A rule or a lesson is written only after the user and the discussion window have reviewed it (step 4).
+
+### Principles behind the steps
 
 - Fix the root, not the symptom. No fallback that makes wrong output look right.
-- One mechanism wherever one will do; where a fork is unavoidable, say where and why.
-- Industry-standard practice and existing libraries first. Before building your own, show why nothing existing fits.
 - Hold the boundaries that matter by structure (code, checks, tests), not by written instructions.
-- Measure, then decide.
+- Measure, then decide. A guess that did not hold is not followed by another guess.
+- Existing code whose purpose is in doubt is kept or removed now, not left "to be decided": a later AI would build on it.
 - When stuck, stop and say exactly what happened, what you tried, what you suspect.

@@ -1,9 +1,9 @@
 # NoPatch
 
-Linlin's working standard for Claude, used in every project.
+A working standard for building software with AI, mainly for people who don't read code and judge by using the product (vibe coding). It sets out one flow (discuss, plan, build, review, close) across two windows, with every problem traced to its root before it is fixed.
 
-- `work-standard/` — the skill. Each project keeps its own particulars (paths, what each window may touch, its own needs) in its `CLAUDE.md`.
-- `collected/` — problems met while working, not part of the skill; read at the overall review after each block of features.
+- `work-standard/` — the skill. Each project keeps its own particulars (where its documents are, what each window may touch, how the user wants to be talked to) in its `CLAUDE.md`.
+- `collected/` — cases met while working, not part of the skill; read at the review after each block of features.
 
 ## Install on a machine
 
