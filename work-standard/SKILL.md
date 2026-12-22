@@ -55,7 +55,13 @@ Every piece of work goes through it, a five-minute one too. Many rounds are norm
 4. Report: `reporting.md`
 5. Linlin says it passes: commit and push. The message says what changed and why; for a bug, the confirmed root.
 
-Whenever something goes wrong, at any step: `root-cause.md`, then back to discussing.
+## When a problem turns up
+
+Every time, before fixing it, write the reasoning down as `root-cause.md` says: the cause, step by step to the root; this round's problems together with the debt register; what else works by the same principle. What happens next depends on when it turns up:
+
+- **Before building** (you see it yourself, or an uninvolved reviewer finds it, in the plan or the code it rests on): stop. The reasoning goes to Linlin and the discussion window; fix only once they have reviewed it.
+- **While building**: don't wait for review, but write the reasoning first and fix after. It is thinking out loud, so that the fix comes from the root and is not a patch. A new problem while fixing: the same again. Stop and ask only where Linlin must decide.
+- **After building**: the problems met, the places that differ from the plan, and every reasoning and fix go to Linlin and the discussion window for review (`reporting.md`, "After building"). What the uninvolved reviewer finds after building is reasoned out and waits for that review before it is fixed.
 
 ## The project's documents
 

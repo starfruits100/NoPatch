@@ -1,6 +1,6 @@
 # Finding the root
 
-**When**: a bug after building; a problem raised by an uninvolved reviewer; a place where what was built differs from the plan. Every one of them, however small.
+**When**: every problem, however small: before, while and after building. When the reasoning must wait for review before the fix, and when it need not: `SKILL.md`, "When a problem turns up".
 
 **Why**: to find the flaw higher up, in the structure and the product, and mend it at the source, so the structure stays simple and sound. Not to patch each symptom where it shows, until one problem has a dozen fixes.
 
@@ -20,8 +20,8 @@ For each problem, write in the work's review record:
 
 ## Review, then fix
 
-1. The reasoning goes to Linlin and the discussion window, who review it and advise. Fix only once all of it is settled.
-2. A new problem while fixing: the same again (reasoning, review, fix), until this part has no problems left.
+1. Where it must wait for review (`SKILL.md`, "When a problem turns up"), Linlin and the discussion window review the reasoning and advise; fix only once all of it is settled.
+2. A new problem while fixing: the same again, until this part has no problems left.
 3. No root found, or no fix possible: say so plainly and enter it in the debt register; Linlin decides whether the feature goes or the bug stays to be watched. Revert every trial change. When later problems come up, hold them against the register for anything alike.
 4. Wanting a guard on top of the root fix: propose it; Linlin decides.
 

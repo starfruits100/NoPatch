@@ -33,7 +33,8 @@ An outline and a direction are enough. Technical detail stays in your own notes,
 
 - The features built: what each does, who it is for.
 - Where the result differs from the plan, and what you did about each; if nowhere, say "checked item by item, no differences".
-- The problems met, how each was traced to its root, the conclusion.
+- The problems met, how each was traced to its root, the conclusion, and whether it is fixed or waits for review.
+- The requirement tree, the skeleton, the debt register: for each, what was changed, or "checked, nothing to change".
 - How it was verified, kept apart: verified in the real environment (real device, real model, which machine), passed only in tests, not verified.
 - How Linlin can check it by using it: where to tap, what to look for; what she cannot check yet, and from which step on she can.
 - What you got wrong yourself, said plainly.
