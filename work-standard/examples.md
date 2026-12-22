@@ -56,6 +56,12 @@ The old version used English sentences as translation keys and translated the se
 
 A test waited for a list to grow by a row, then checked that another field said "added". The row and "added" arrive by two different messages, and which comes first is not guaranteed: on a fast machine the order held, on a slower one it did not. The test now waits for the thing it measures.
 
+## Tests that broke when nothing was wrong
+
+*Tests (`building.md`)*
+
+When the pages began to be bundled, four kinds of old test failed while the features worked: one changed a comment in a page file (bundling strips comments), one expected the health page as the first menu item, one looked for a feature's name in its entry file (bundling moved it to a shared file), one expected seven menu items. Each was fixed on its own. All four were watching an incidental detail instead of the behaviour they were meant to guard.
+
 ## Tests that pass on an empty shell
 
 *Tests (`building.md`)*

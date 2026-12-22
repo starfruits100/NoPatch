@@ -9,7 +9,7 @@
 
 ## Tests
 
-- Write the test first and see it fail.
+- Write the test first and see it fail, wherever you can. Where you can't (you must first find out how a tool behaves, say), work another way, and record in the review what you did instead and why.
 - Once the code is written, switch off each rule in turn and see its test fail. This also catches the tests that "seeing it fail first" could not. (examples.md, "Tests that pass on an empty shell")
 
 ## Before saying it is done
