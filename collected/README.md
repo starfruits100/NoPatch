@@ -39,3 +39,9 @@ When the pages began to be bundled, four kinds of old test failed while the feat
 *Tracing (step 3.4)*
 
 On 2026-12-22 a work window fixed problems as they came and wrote shallow roots afterwards: the page holding "review before fixing" was one pointer away and never opened, and its handoff restated the steps in other words. Now in the appendix as the example under "Why trace the root"; it is why the standard became one flow on one page.
+
+## Assumed how a tool behaves
+
+*Building (step 3.3)*
+
+Section 45 of DigitalHome, 2026-12-22. Two tests written to fail first passed on the old code: the work window expected a closed database pool to fail at once (it hangs) and a read to take no time. It rewrote a folder walk believing Node's recursive `readdirSync` does not follow links (it does, Node 24). It reported "the clock tests hang"; its own time limits had stopped them. In batch 4 b, problem 1: code written before its test. Four cases in two batches. Recorded in `docs/plans/2026-12-18-e-problems-and-roots.md`, problems 5, 9, 11. Linlin: decide at the block's overall review.
