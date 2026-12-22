@@ -10,7 +10,8 @@
 ## Tests
 
 - Write the test first and see it fail, wherever you can. Where you can't (you must first find out how a tool behaves, say), work another way, and record in the review what you did instead and why.
-- Once the code is written, switch off each rule in turn and see its test fail. This also catches the tests that "seeing it fail first" could not. (examples.md, "Tests that pass on an empty shell")
+- Once the code is written, switch off each rule in turn and see its test fail. This also catches the tests that "seeing it fail first" could not.
+  *Example.* Ten tests were written first and run against an empty shell. Seven failed as they should; three passed anyway, because they check that nothing happens and an empty shell does nothing. Only switching off each rule in the finished code showed that those three guard anything.
 
 ## Before saying it is done
 

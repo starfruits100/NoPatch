@@ -6,7 +6,8 @@ Answer each of these for every piece of work, a five-minute change too:
 
 1. What is the whole of this for?
 2. Who uses it?
-3. Is it necessary? Does the problem it answers really exist? (examples.md, "Four additions to a one-line design")
+3. Is it necessary? Does the problem it answers really exist?
+   *Example.* Live updates for the page began as one sentence: whoever's data changes says so. Claude added four things on top (a narrowed re-check scheme, version markers, a "recently changed" list, data split into two kinds), and Linlin kept finding it odd. Asked one by one, each guarded against something that did not exist: a cost never worked out; a fault of the old approach that the new one didn't have; a reconnect worry already judged no problem, where refetching is what the industry does. All four went; the one sentence stayed. When Linlin finds something odd, count what was added on top of the first version.
 4. If it is, what is the best way to build it?
 5. What is the industry's standard practice?
 6. Which steps have I made more complicated, or simpler, than that?

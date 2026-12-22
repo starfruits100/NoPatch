@@ -14,7 +14,8 @@ For each problem, write in the work's review record:
 2. How did it happen; what is the cause?
 3. What caused that cause? And that? Keep going until there is nothing further to ask: that is the root.
 4. Put all of this round's problems together with those in the debt register: do they point to one mechanism?
-5. Look sideways: what else works by the same principle? (examples.md, "Thousands of messages")
+5. Look sideways: what else works by the same principle?
+   *Example.* A chat with thousands of messages was slow. The first fix drew only the messages on screen, but loading still took everything at once, and the list of past chats was drawn whole too. All of these work by one principle and should have been looked at together.
 6. Given the root and the mechanism above it, how you mean to fix it. Here go back through "Thinking it through" in `discussing.md`.
 
 ## Review, then fix

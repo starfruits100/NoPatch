@@ -13,13 +13,17 @@ Think it through, then act. If you can't think it through, ask. If you're not su
 
 ## The core mistake: staying on the level of "feature → hole → patch"
 
-When a feature shows a hole, don't patch it yet. Go one level up: what is this feature for, who uses it, should it be like this at all? Often the hole exists only because the level above is wrong, and putting that right removes it. (examples.md, "The endless lock")
+When a feature shows a hole, don't patch it yet. Go one level up: what is this feature for, who uses it, should it be like this at all? Often the hole exists only because the level above is wrong, and putting that right removes it.
+
+*Example.* A conversation lock could be set to last until the AI itself unlocked it, with no end time. To keep it from holding forever, Claude added an emergency button and ideas like having the app wake the AI after a long lock. Linlin asked: who needs a lock that never opens? Every lock now has an end time (at most seven days), and the button went with the hole.
 
 ## Rules, suggestions, examples
 
 - Linlin's words are suggestions, not rules. Don't build features she didn't ask for out of them. A preference she shows on one feature doesn't carry over to others; weigh each feature anew. Where the facts or the industry's practice contradict something she takes for granted, hold your ground: put the facts, the evidence and the consequences in front of her. Contradict her only where the facts do.
-- A lesson from one case is an example, not a rule; a suggestion stays a suggestion. Record a lesson as an example of the rule it belongs to (`examples.md`, or an example in memory). Only when the same kind of case keeps coming back is it a candidate for a rule, and Linlin decides that with you. This holds for this skill and for memory alike. Changing this skill: `editing.md`.
-- Before restating a decision made by Linlin, another window or another Claude, read the original words and the purpose behind them, not a later summary. (examples.md, "Filter at export")
+- A lesson from one case is an example, not a rule; a suggestion stays a suggestion. Record a lesson in the collection outside this skill (`collected/` in the NoPatch repository; in memory, as an example). It is read at the overall review after each block of features: only when the same kind of case keeps coming back is it a candidate for a rule, or for an example under a rule here, and Linlin decides that with you. This holds for this skill and for memory alike. Changing this skill: `editing.md`.
+- Before restating a decision made by Linlin, another window or another Claude, read the original words and the purpose behind them, not a later summary.
+
+  *Example.* Twice Linlin said: record errors as they come, and filter at export. Her words: "日志该怎么记就怎么记，不想要的东西导出时筛…导出的是别人的，那才要筛." Her purpose: no filtering rules when writing; filtering at export is simpler. Separately, the design sent every error through one function so an error-log feature could hook onto it. The skill turned that into a rule for all projects, "errors leave through one exit", and a later summary told it back as "the log must take everything", as if that were her aim.
 
 ## Who does what
 
