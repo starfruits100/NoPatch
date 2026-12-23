@@ -9,3 +9,4 @@ For the discussion window only; the work window doesn't need this page.
 - The description says only when to use the skill.
 - Before changing it, find a real case it failed to govern; after, try that case again.
 - Written in English; explain changes to the user in their own language.
+- `tracing.md` is a copy: the chapter Tracing of `SKILL.md` and the three appendix sections it names, for a subagent that need not read the flow. Change the two together, in the same commit.

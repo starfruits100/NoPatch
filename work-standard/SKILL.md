@@ -30,7 +30,7 @@ The requirement tree, the skeleton, plans and code comments describe only what i
 
 ## Tracing
 
-For every problem, before anything is changed or proposed for it: something behaves otherwise than expected, a part breaks, a review finds a fault, a reader finds a plan cannot be built from. Whoever meets the problem traces it: the window at work, and a subagent asked to read or check (it is given this file's path and told to read this chapter).
+For every problem, before anything is changed or proposed for it: something behaves otherwise than expected, a part breaks, a review finds a fault, a reader finds a plan cannot be built from. Whoever meets the problem traces it: the window at work, and a subagent asked to read or check (it is given `tracing.md` of this skill to read: this chapter by itself, so that it need not read the flow).
 
 1. **Trace the feature: is it needed at all?** Which feature did this grow out of? Which main feature does it serve? Which of the user's needs? You may ask the user here. (Appendix, "Why trace the feature")
 2. **Trace the root.** What happened? What is the cause; how did it come about? What caused that cause? And what caused the cause of that cause? Keep going until you can go no further: that is the root. Look for flaws in the product and the structure, not for your own fault. (Appendix, "Why trace the root")
@@ -76,7 +76,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Every item checkable: file and line, a link, a measured number.
 - Also: what is in and out of scope; risks and how to roll back; how the user will confirm it by using it, and which tests confirm it.
 
-**2.2** Have an uninvolved subagent read it as the one who must build from it. Tell it to read the chapter Tracing of this file, and to trace each problem it finds before it lists it: a question with its root, what else comes from that root, then what it proposes.
+**2.2** Have an uninvolved subagent read it as the one who must build from it. Tell it to read `tracing.md` of this skill (give its path), and to trace each problem it finds before it lists it: a question with its root, what else comes from that root, then what it proposes.
 
 **2.3** Trace its questions again yourself before the plan is touched: several questions with one root are one change at that root, not an answer each. Then: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
 
