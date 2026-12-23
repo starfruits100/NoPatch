@@ -28,6 +28,18 @@ A **piece of work** is one detailed plan, built and reviewed. A **block** is a g
 
 The requirement tree, the skeleton, plans and code comments describe only what is now. History goes in commit messages.
 
+## Tracing
+
+For every problem, before anything is changed or proposed for it: something behaves otherwise than expected, a part breaks, a review finds a fault, a reader finds a plan cannot be built from. Whoever meets the problem traces it: the window at work, and a subagent asked to read or check (it is given this file's path and told to read this chapter).
+
+1. **Trace the feature: is it needed at all?** Which feature did this grow out of? Which main feature does it serve? Which of the user's needs? You may ask the user here. (Appendix, "Why trace the feature")
+2. **Trace the root.** What happened? What is the cause; how did it come about? What caused that cause? And what caused the cause of that cause? Keep going until you can go no further: that is the root. Look for flaws in the product and the structure, not for your own fault. (Appendix, "Why trace the root")
+3. **The debt register.** Is the root linked to other symptoms? Read the open items and earlier records: do they point to one mechanism above them? Is it something already waiting there, and why was it waiting; can it now be solved? If not, it goes (back) into the register.
+4. **Look sideways.** Does the mechanism behind this root remind you of other kinds of problems? Is there anything else that works by the same principle, for which the same reasoning gives a fix, or one mechanism for all? Look for them in the code. (Appendix, "Why look sideways, and at the skeleton")
+5. **The skeleton.** Does the skeleton already have something for this root? If the skeleton is what is missing, how should it grow? (Appendix, "Why look sideways, and at the skeleton")
+
+A traced problem is told in this order: what was found; its root; what else comes from the same root; only then what is proposed.
+
 ## The flow
 
 ### 1. Discussion and outline (discussion window)
@@ -64,9 +76,9 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Every item checkable: file and line, a link, a measured number.
 - Also: what is in and out of scope; risks and how to roll back; how the user will confirm it by using it, and which tests confirm it.
 
-**2.2** Have an uninvolved subagent read it as the one who must build from it, and list its questions.
+**2.2** Have an uninvolved subagent read it as the one who must build from it. Tell it to read the chapter Tracing of this file, and to trace each problem it finds before it lists it: a question with its root, what else comes from that root, then what it proposes.
 
-**2.3** Its questions: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
+**2.3** Trace its questions again yourself before the plan is touched: several questions with one root are one change at that root, not an answer each. Then: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
 
 ### 3. Building (work window)
 
@@ -82,13 +94,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
 - Before saying it is done, run it yourself and read the result.
 
-**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Before any fix, write the tracing into the root-cause record:
-
-1. **Trace the feature: is it needed at all?** Which feature did this grow out of? Which main feature does it serve? Which of the user's needs? You may ask the user here. (Appendix, "Why trace the feature")
-2. **Trace the root.** What happened? What is the cause; how did it come about? What caused that cause? And what caused the cause of that cause? Keep going until you can go no further: that is the root. Look for flaws in the product and the structure, not for your own fault. (Appendix, "Why trace the root")
-3. **The debt register.** Is the root linked to other symptoms? Read the open items and earlier records: do they point to one mechanism above them? Is it something already waiting there, and why was it waiting; can it now be solved? If not, it goes (back) into the register.
-4. **Look sideways.** Does the mechanism behind this root remind you of other kinds of problems? Is there anything else that works by the same principle, for which the same reasoning gives a fix, or one mechanism for all? Look for them in the code. (Appendix, "Why look sideways, and at the skeleton")
-5. **The skeleton.** Does the skeleton already have something for this root? If the skeleton is what is missing, how should it grow? (Appendix, "Why look sideways, and at the skeleton")
+**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Before any fix, trace it by all five steps of the chapter Tracing, and write the tracing into the root-cause record.
 
 **3.5 Fix** by what the tracing in 3.4 found, the same-principle cases included. Record each fix in the root-cause record as you go. A new problem while fixing: back to 3.4, in the same record (one record per piece of work).
 

@@ -45,3 +45,9 @@ On 2026-12-22 a work window fixed problems as they came and wrote shallow roots 
 *Building (step 3.3)*
 
 Section 45 of DigitalHome, 2026-12-22. Two tests written to fail first passed on the old code: the work window expected a closed database pool to fail at once (it hangs) and a read to take no time. It rewrote a folder walk believing Node's recursive `readdirSync` does not follow links (it does, Node 24). It reported "the clock tests hang"; its own time limits had stopped them. In batch 4 b, problem 1: code written before its test. Four cases in two batches. Recorded in `docs/plans/2026-12-18-e-problems-and-roots.md`, problems 5, 9, 11. Linlin: decide at the block's overall review.
+
+## Readers' questions answered one by one
+
+*The detailed plan (steps 2.2, 2.3); Tracing*
+
+DigitalHome, 2026-12-24, the plan for block 2's supplement. Uninvolved readers read it six times; each listed its questions without their roots, and the discussion window answered each in the text. The questions fell from about 35 to 3, while the section they were mostly about grew to 2.4 times its length, and each reading found new questions beside the answers to the last. The work window, asked to review the plan before building, named three things as not mended at the root; the discussion window then traced all the questions and found four roots under them. The plan was written anew on those four; three readers of the new one brought 6, 6 and 4 questions, one or none of them a hole in the design. The user then had steps 2.2 and 2.3 say that the reader traces what it finds and the discussion window traces again, and the five steps of tracing became a chapter of their own that a subagent is told to read.
