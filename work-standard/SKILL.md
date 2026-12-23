@@ -35,7 +35,7 @@ The requirement tree, the skeleton, plans and code comments describe only what i
 **1.1 Discuss.** Work out what the user needs, and help them see what they haven't said or thought through yet. Don't hurry to a proposal: lay out facts, ask, discuss, until the proposal has grown.
 
 How far to go:
-- What nearly every user or product of the kind needs: its skeleton goes in before the first line of code, not "later".
+- What nearly every user or product of the kind needs, and what the finished product will very likely use: its interface goes into the skeleton before the first line of code, not "later", even while nothing uses it yet. Added only when it is first needed, it gets a rule made up on the spot and is built outside the skeleton. "Nobody needs it" means three things only: what nobody will use on any timeline (a lock that never expires); what is built for fear users cannot manage before the finished product exists, apart from what is sure to come (a keeper process of its own, when the shell was certain to come: before the finished product there are no users); a stand-in built so the user can accept the work (a pretend phone entrance while there is no phone version). The last is allowed: report it and enter it in the debt register for removal.
 - The user's own designs: discuss them fully; what is decided goes into the skeleton, what is not into the debt register.
 - Exceptions: guard against what is sure to happen or what the industry guards against. For a rare case you thought up yourself, first see whether the skeleton can keep it from happening; otherwise discuss it.
 - A requirement carried over from older code or documents: first ask whether the trouble it answered still exists.
