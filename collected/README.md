@@ -51,3 +51,9 @@ Section 45 of DigitalHome, 2026-12-22. Two tests written to fail first passed on
 *The detailed plan (steps 2.2, 2.3); Tracing*
 
 DigitalHome, 2026-12-24, the plan for block 2's supplement. Uninvolved readers read it six times; each listed its questions without their roots, and the discussion window answered each in the text. The questions fell from about 35 to 3, while the section they were mostly about grew to 2.4 times its length, and each reading found new questions beside the answers to the last. The work window, asked to review the plan before building, named three things as not mended at the root; the discussion window then traced all the questions and found four roots under them. The plan was written anew on those four; three readers of the new one brought 6, 6 and 4 questions, one or none of them a hole in the design. The user then had steps 2.2 and 2.3 say that the reader traces what it finds and the discussion window traces again, and the five steps of tracing became a chapter of their own that a subagent is told to read.
+
+## Parts too large to test first
+
+*Building (step 3.3); the detailed plan (step 2.1)*
+
+DigitalHome, 2026-12-24, supplement 1 of block 2. The plan had eight parts of work; for six of them the code was written before its tests had been seen to fail, and the record said so without a reason. Asked at the review, the work window answered: the parts were large, their tests ran through new methods of the sample feature that did not exist until the new code did, so the tests could not run at first; it could have cut the parts into small steps and did not. Its suggestion: plans cut large parts small enough that each step can be seen to fail first. What stood in for it: 117 rules switched off one at a time, all noticed, twelve of them only after tests were added. The plan of the second rework orders its work in small steps for this reason. Not yet decided with the user whether anything changes in the standard.
