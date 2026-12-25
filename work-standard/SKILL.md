@@ -23,8 +23,8 @@ A **piece of work** is one detailed plan, built and reviewed. A **block** is a g
 | skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives | at the close of a block (6.1) |
 | debt register | everyone | what is left for later, what is undecided, what has no found root or no fix | as you go |
 | detailed plan | whoever builds | one per piece of work (step 2) | by the discussion window |
-| problem record | the user and the discussion window | one per piece of work: every problem met, however small, and what was done about it; no tracing in it (3.4, 3.5) | as you go |
-| root-cause record | the user and the discussion window | one per piece of work: the tracing of each problem of the problem record, under the same number (3.4) | as you go |
+| problem record | the user and the discussion window | one per piece of work: every problem met, however small: what was seen, and nothing else (no cause, no fix) (3.4) | as you go |
+| root-cause record | the user and the discussion window | one per piece of work: for each problem of the problem record, under the same number, its tracing and what was done about it (3.4, 3.5) | as you go |
 | work record | the AI itself; handed over at 3.8 | anything else you note while working, memory included | as you go |
 
 The requirement tree, the skeleton, plans and code comments describe only what is now. History goes in commit messages.
@@ -95,13 +95,13 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
 - Before saying it is done, run it yourself and read the result.
 
-**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing. Write it down in two files, under one number: what was met, into the problem record; the tracing, into the root-cause record. They are two files so that the review can read the problem alone and trace it blind before reading your tracing (4.2).
+**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing. Write it down in two files, under one number: what was seen, into the problem record, and only that: no cause, no fix, no word that leads toward either; the tracing, into the root-cause record. They are two files so that the review can read the problem alone and trace it blind, to a root and to a fix of its own, before reading yours (4.2).
 
-**3.5 Fix** by what the tracing in 3.4 found, the same-principle cases included. Record each fix in the problem record as you go, beside its problem. A new problem while fixing: back to 3.4, in the same two records (one pair per piece of work).
+**3.5 Fix** by what the tracing in 3.4 found, the same-principle cases included. Record each fix in the root-cause record as you go, under its tracing (not in the problem record: a fix read first leads the reviewer as a tracing would). A new problem while fixing: back to 3.4, in the same two records (one pair per piece of work).
 
 **3.6 Ask** where you are not sure enough to change something, or where only the user can decide: stop and ask as 1.2 says.
 
-**3.7 Check against the plan.** When everything is built and passes, an uninvolved subagent compares the code with the plan: missing or half done, done but not asked for, done wrong, each quoting the line of the plan. The work window does not stop to wait for a review: it traces each finding (3.4), fixes it (3.5), and records the finding, its tracing and what was changed, each one, in the two records. Then the check is run again on what changed, by a subagent that has not seen it before. What only the user can decide goes to 3.6.
+**3.7 Check against the plan.** When everything is built and passes, an uninvolved subagent compares the code with the plan: missing or half done, done but not asked for, done wrong, each quoting the line of the plan. The work window does not stop to wait for a review: it traces each finding (3.4), fixes it (3.5), and records each one in the two records: the finding in the problem record, its tracing and what was changed in the root-cause record. Then the check is run again on what changed, by a subagent that has not seen it before. What only the user can decide goes to 3.6.
 
 **3.8 Report**, briefly, in the conversation; hand over the problem record, the root-cause record and the work record:
 - What was built, and what you ran into.
@@ -118,7 +118,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 
 **4.1** The user checks that the flow above was followed; whatever is missing goes back to the work window (step 5).
 
-**4.2** The discussion window checks that everything was done and that the documents are right. For the problems it reads the problem record first and traces each one itself, without the root-cause record; only then it reads the root-cause record and compares: did each tracing reach the root, does each fix follow from the root. Cases worth keeping go to the collection of cases (`editing.md`).
+**4.2** The discussion window checks that everything was done and that the documents are right. For the problems it reads the problem record first and traces each one itself, to a root and to what it would do, without the root-cause record; only then it reads the root-cause record and compares: did each tracing reach the root, does each fix follow from the root. Cases worth keeping go to the collection of cases (`editing.md`).
 
 **4.3** The user and the discussion window decide what happens to what is left; back to 1.1.
 
