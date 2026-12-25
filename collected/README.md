@@ -67,3 +67,11 @@ DigitalHome, 2026-12-24, supplement 1 of block 2. The plan had eight parts of wo
 - Linlin, 2026-12-26: "需要把先写测试后写代码那条硬规则改回来，把'尽量'改成必须，即除非实际情况确实不支持，否则不得跳过". The step 3.3 was changed that day. For the next two pieces the plans ask for the tests in a commit of their own before the code, and for each part of each sentence to be broken once.
 - The third time a part came in larger than its tests (see "Parts too large to test first").
 
+## A boundary held against more and more, and nobody asked against whom (2026-12-26, DigitalHome, Rust core 1a, rework 4)
+
+- Decided that day: a feature reads its own tables and the core's content, not another feature's. The reason given was dependence: one feature's change of its table should not break another unseen.
+- The work window built it (one line in the bounds) and, under the flow as changed the same day (a check's findings are mended without waiting for a review), ran five checks in forty minutes. Each checker looked for ways around: a full-text table laid over another's table; SQLite's own measure of the file (`dbstat`); the account of steps; pragmas read like tables; a statement kept prepared from a step; a function that checks a kind of table nobody can make (`rtreecheck`); the connection's counters. Each was recorded and traced, most were closed, two were said as they are. Two mends opened new ways that the next check found (a text looked through refused every JSON path; a leave given "while a statement runs" let pragmas through).
+- The work window's own tracing: one question (whose is this name) was answered in five places; a leave was written from the case that had been refused, not from what the rightful asker needs.
+- What the discussion window's blind tracing had and the record had not: the first step of tracing (is it needed, for whom) was answered for the rule and not for each way around. The plan says a feature is trusted code of the build and may open any file by the standard library; several of the ways closed are reached only by code written on purpose (the record says so of two). Whether the boundary is held against mistake and convenience or against intent was not put to the user.
+- How it stands: what was built is small (about a hundred lines), tested, and kept.
+
