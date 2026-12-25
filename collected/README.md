@@ -75,3 +75,13 @@ DigitalHome, 2026-12-24, supplement 1 of block 2. The plan had eight parts of wo
 - What the discussion window's blind tracing had and the record had not: the first step of tracing (is it needed, for whom) was answered for the rule and not for each way around. The plan says a feature is trusted code of the build and may open any file by the standard library; several of the ways closed are reached only by code written on purpose (the record says so of two). Whether the boundary is held against mistake and convenience or against intent was not put to the user.
 - How it stands: what was built is small (about a hundred lines), tested, and kept.
 
+
+## Something moved behind its completion sign, and what had rested on that sign (2026-12-26, DigitalHome, Rust core piece 1b and its two reworks)
+
+*Building (steps 3.4, 3.5: look sideways); review (4.2)*
+
+- A rework moved one write ("this session was last used") from "awaited before the page is greeted" to "sent off beside it": nobody needs the wait. The greeting had been, without anybody saying so, the sign that nothing was under way.
+- Four tests had rested on that, and they were found one at a time, by four different lookers: a test whose own request wrote the row it then looked at (an uninvolved check); a test of "idle" that was no longer idle (the next check); a test that pictures the data folder behind a greeting and compares it later (the outside reviewer, on another system); a test that stops behind a greeting and asks for no warning in the log (the work window, on reading the next plan).
+- Each look sideways asked a narrower question than the root: "who could have written this row", then "what else takes a greeting for a quiet moment" answered by one probe: the write slowed by 30 ms, all tests run, all passed. The third test fails with 1 to 6 ms and passes with 30, which lands behind both pictures; the fourth fails when the write begins late and not when it is slow in its middle. The discussion window took "all pass with the write slowed" as it stood in one review, and in the next looked at the tests that read files and not at those that read the log.
+- What held in the end: the helper every stop test begins with waits until nothing is under way; and the tests were read, each for what it takes for granted at its first step, instead of probed.
+- Beside it, from the same piece: a test loosened because its line "is not sure to come" lost the only place one rule was asked (an uninvolved check found that the rule could be taken out and every test passed); and a design that hung a log level on a failure code without reading where that code is given (it was given to two outcomes, one of them a write thrown away).
