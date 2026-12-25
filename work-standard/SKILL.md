@@ -90,7 +90,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Build exactly what the plan says. "This might come in handy": note it and report it; it is added only once decided.
 - The features may be complex and many; the code must not be. Keep the skeleton solid and each statement short and plain. Complicated code is not sturdy code.
 - Removing something: don't hold back from removing it, and remove all of it. Leave no way to bring it back and no comment saying what was removed. The code holds only what is used now and what will surely be used.
-- Write each test first and see it fail, wherever you can. Where you can't (you must first find out how a tool behaves, say), work another way and write down what you did instead and why.
+- Write each test before the code it tests, and see it fail. This step is not skipped: not because the code is already there (a trial, an older version: leave that part out until its test has failed), and not because it looks like work for nothing. Only where it cannot be done at all (how a tool behaves must be found out first; a sentence of the kind "never does X" has nothing to fail before its code) is another way taken: say so to the user before going on, not afterwards, and write down what was done instead and why. A test written after its code passes at once and shows nothing of what it asks.
 - Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
 - Before saying it is done, run it yourself and read the result.
 
