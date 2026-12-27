@@ -96,3 +96,14 @@ DigitalHome, 2026-12-24, supplement 1 of block 2. The plan had eight parts of wo
 - The user did, in five questions: is the command only for whoever builds the product; do they back up while building; is there user data in what they build on; does a user's backup change when a release drops a feature; and is this the same as third-party plugins, where isolation was the answer. The answers: yes; no; no; a dropped feature's tables stay whole in a user's file (a start never removes), so freed bytes are not the question; yes (a plugin's data in a file of its own is removed by removing the file).
 - Decided: neither addition is built; the command stays as it was.
 - The second time in this piece of work: see "A boundary held against more and more, and nobody asked against whom". Both times the user stopped it on a feeling ("总感觉为了它加了很多东西了", "我感觉我们又进入了过度设计的阶段") before anybody had named the reason.
+
+## The requirement tree and the skeleton written in the middle of the work, and fixes made along with their tracings (2026-12-27, DigitalHome, Rust core piece 3, stage 1 and its rework)
+
+*The detailed plan (2.1); building (3.4, 3.5); close (6.1)*
+
+- The standard said that the two documents are updated at the close of a block. The discussion window's plan nevertheless had a step for them at the end of each of its two stages, and the work window followed the plan.
+- They were written at the end of stage 1. Of the 41 problems recorded in the stage and its rework, 17 were about sentences of these two documents, with nothing wrong in the product. Several came from the mend of an earlier one: the sentence on `open.html` was mended for 23, then for 32, then for 38.
+- The discussion window's review proposed plainer sentences for the tree, again to be written before the close.
+- In the same piece the user had asked that each tracing be written before its fix. The tracings were committed first; eight fixes and a run of the whole suite followed 64 seconds after theirs, three more 77 seconds after theirs. Whether the fixes had been prepared before the tracings were written cannot be told from the commits.
+- The user: the root-cause record must be written before the fix; the tree and the skeleton are written once, after a block is confirmed closed, and not during building ("中间写的那些都是错的，写了干嘛呢").
+- How it stands: the standard says both at the steps concerned; the steps are out of the plan; what was already written into the two documents stays as it is until the close and is written anew then.

@@ -19,8 +19,8 @@ A **piece of work** is one detailed plan, built and reviewed. A **block** is a g
 
 | Document | For | Holds | Updated |
 |---|---|---|---|
-| requirement tree | the user | the features there are now, by the need each serves, in plain words | at the close of a block (6.1) |
-| skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives | at the close of a block (6.1) |
+| requirement tree | the user | the features there are now, by the need each serves, in plain words | once, after the block is closed (6.1) |
+| skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives | once, after the block is closed (6.1) |
 | debt register | everyone | what is left for later, what is undecided, what has no found root or no fix | as you go |
 | detailed plan | whoever builds | one per piece of work (step 2) | by the discussion window |
 | problem record | the user and the discussion window | one per piece of work: every problem met, however small: what was seen, and nothing else (no cause, no fix) (3.4) | as you go |
@@ -75,6 +75,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 **2.1** Once the user agrees with the outline, write the detailed plan as a document, for the AI that builds; technical detail belongs here.
 - Only what was decided. Each step leaves one reasonable way to write it: no "to be decided", no "handle edge cases".
 - Every item checkable: file and line, a link, a measured number.
+- No step that writes the requirement tree or the skeleton: they are written after the close (6.1).
 - Also: what is in and out of scope; risks and how to roll back; how the user will confirm it by using it, and which tests confirm it.
 
 **2.2** Have an uninvolved subagent read it as the one who must build from it. Tell it to read `tracing.md` of this skill (give its path), and to trace each problem it finds before it lists it: a question with its root, what else comes from that root, then what it proposes.
@@ -95,9 +96,9 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
 - Before saying it is done, run it yourself and read the result.
 
-**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing. Write it down in two files, under one number: what was seen, into the problem record, and only that: no cause, no fix, no word that leads toward either; the tracing, into the root-cause record. They are two files so that the review can read the problem alone and trace it blind, to a root and to a fix of its own, before reading yours (4.2).
+**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing, and write it down in two files, under one number: what was seen, into the problem record, and only that: no cause, no fix, no word that leads toward either; the tracing, into the root-cause record. They are two files so that the review can read the problem alone and trace it blind, to a root and to a fix of its own, before reading yours (4.2). **Both entries MUST be written and committed before the fix is begun**, in the files or as a draft: the tracing is what you think with, not a report of a fix already made.
 
-**3.5 Fix** by what the tracing in 3.4 found, the same-principle cases included. Record each fix in the root-cause record as you go, under its tracing (not in the problem record: a fix read first leads the reviewer as a tracing would). A new problem while fixing: back to 3.4, in the same two records (one pair per piece of work).
+**3.5 Fix**, once the tracing of 3.4 is committed, by what it found, the same-principle cases included. Record each fix in the root-cause record as you go, under its tracing (not in the problem record: a fix read first leads the reviewer as a tracing would). A new problem while fixing: back to 3.4, in the same two records (one pair per piece of work).
 
 **3.6 Ask** where you are not sure enough to change something, or where only the user can decide: stop and ask as 1.2 says.
 
@@ -128,7 +129,7 @@ The review's results go to the work window and serve as its plan: it starts at 3
 
 ### 6. Close (both windows)
 
-**6.1** When a block of features is done, the work window updates the skeleton, the requirement tree, the debt register and the work record.
+**6.1** Once the user has confirmed that the block is closed (4.3), the work window writes the requirement tree and the skeleton, once, from the finished product, and brings the debt register and the work record up to date. Before that, during building, checks and rework, neither of these two documents is touched: what they say would change again, and every sentence written early has to be checked and mended along with the code.
 
 **6.2** From the updated documents, the discussion window goes back to step 1 for what comes next.
 
