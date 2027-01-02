@@ -107,3 +107,20 @@ DigitalHome, 2026-12-24, supplement 1 of block 2. The plan had eight parts of wo
 - In the same piece the user had asked that each tracing be written before its fix. The tracings were committed first; eight fixes and a run of the whole suite followed 64 seconds after theirs, three more 77 seconds after theirs. The discussion window concluded from the seconds that the fixes had most likely been ready before, and told the user so. The work window's log, read one review later, shows that they were not: each tracing was written and committed, and the fix written in a later step; the window writes that fast. In that next review an uninvolved reader drew the same wrong conclusion from the times of the files.
 - The user: the root-cause record must be written before the fix; the tree and the skeleton are written once, after a block is confirmed closed, and not during building ("中间写的那些都是错的，写了干嘛呢").
 - How it stands: the standard says both at the steps concerned; the steps are out of the plan; what was already written into the two documents stays as it is until the close and is written anew then.
+
+## Declined three times, and never traced (2026-12-31 to 2027-01-02, DigitalHome, Rust core pieces 8 and 9)
+
+An outside reader found that an open question on the page ("go back to this backup?", "seal Amy?") keeps its old words while its thing changes elsewhere. It was declined in the comparison of piece 8's plans, in that of piece 9's, and in the review of piece 9 as built: each time with who would meet it, and with no root. Two others of that review went the same way. The user: "the point is not whether to fix them … from the problem itself, can one infer flaws of the structure?"
+
+Laid beside the problems that had been fixed one by one, they met in five places where one fact had two holders. Two of the five were being changed already; the other three were tried: 81 lines fewer, and the rare symptoms gone without a line for any of them.
+
+Looked up in the records of nine pieces: about 700 problems met while building have a number and a tracing. What was found in discussing, in comparing plans, by readers and by other AIs stands in the reviews, mostly without a number, and where it was declined mostly without a root. The fifth step, the skeleton, was answered "nothing" in about seven tracings of ten (428 of 619, counted by the first word of the answer).
+
+What the standard said then: tracing comes "before anything is changed or proposed"; recording stood in the step of building only; its aim stood in the appendix; no step laid the problems side by side.
+
+The new wording was tried on three of those findings, with agents that knew nothing of it, on the code as it was:
+- The old chapter: the roots were found; "that structure is sound", since no harm follows. One of the three was to be changed.
+- A first draft that only said "tracing and deciding are two things; rarity is no reason to stop": no better. "Skeleton: nothing missing", no change at all.
+- A second draft, in which a tracing says nothing of rarity, harm or cost, and the fifth step has to describe the structure in which the problem could not arise: for all three that structure was written down; what to do stood apart, and was "left" for all three.
+- The sweep, with that draft: one agent, 70 problems without causes, one question: the five places, and two more (the list of rules that is run only at the end; the bar above the page as a second place for one sentence).
+
