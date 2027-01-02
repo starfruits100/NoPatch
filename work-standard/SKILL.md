@@ -1,6 +1,6 @@
 ---
 name: work-standard
-description: A way of building software with a user who doesn't read code and judges by using the product (vibe coding). Use before discussing, planning, writing, changing or deleting code with the user; when something goes wrong or a review finds a problem; and before reporting anything to the user.
+description: Use before discussing, planning, writing, changing or deleting code with the user; when something goes wrong or a review finds a problem; and before reporting anything to the user.
 ---
 
 # Working standard
@@ -13,7 +13,7 @@ Think it through, then act. If you can't think it through, ask. If you're not su
 
 ## Windows and documents
 
-Two windows work together. The **discussion window** discusses with the user, writes plans and reviews; it does not change code. The **work window** builds from the plan. They never change the same thing at once. When work passes from one window to the other, commit. Push: the discussion window pushes its plans; anything else only when the user says so.
+Two windows work together. The **discussion window** discusses with the user, writes plans and reviews; it does not change code. The **work window** builds from the plan. They never change the same thing at once.
 
 A **piece of work** is one detailed plan, built and reviewed. A **block** is a group of features the user calls finished at a review (4.3).
 
@@ -23,8 +23,8 @@ A **piece of work** is one detailed plan, built and reviewed. A **block** is a g
 | skeleton | whoever writes code | the shared mechanisms there are now: what each is for, when to use it, where it lives | once, after the block is closed (6.1) |
 | debt register | everyone | what is left for later, what is undecided, what has no found root or no fix | as you go |
 | detailed plan | whoever builds | one per piece of work (step 2) | by the discussion window |
-| problem record | the user and the discussion window | one per piece of work, begun with its first problem: every problem met, however small, wherever and by whomever, those that will not be fixed too: what was seen, and nothing else (no cause, no fix) | as you go, both windows |
-| root-cause record | the user and the discussion window | one per piece of work: for each problem of the problem record, under the same number, its tracing, and then what was decided and done about it | as you go, both windows |
+| problem record | the user and the discussion window | each window has its own, one per piece of work, begun with its first problem: every problem it meets or is told of, however small, wherever and by whomever found, those that will not be fixed too: what was seen, and nothing else (no cause, no fix) | as you go |
+| root-cause record | the user and the discussion window | one beside each problem record: for each of its problems, under the same number, the tracing, and then what was decided and done about it | as you go |
 | work record | the AI itself; handed over at 3.8 | anything else you note while working, memory included | as you go |
 
 The requirement tree, the skeleton, plans and code comments describe only what is now. History goes in commit messages.
@@ -45,12 +45,14 @@ Whoever finds the problem takes them: either window, and a subagent asked to rea
 1. **Trace the feature: is it needed at all?** Which feature did this grow out of? Which main feature does it serve? Which of the user's needs? You may ask the user here. (It asks about the feature. Who will meet the problem is not asked yet.) (Appendix, "Why trace the feature")
 2. **Trace the root.** What happened? What is the cause; how did it come about? What caused that cause? And what caused the cause of that cause? Keep going until you can go no further: that is the root. Look for flaws in the product and the structure, not for your own fault. (Appendix, "Why trace the root")
 3. **The debt register.** Is the root linked to other symptoms? Read the open items and earlier records, the problems that were left among them: do they point to one mechanism above them? Is it something already waiting there, and why was it waiting; can it now be solved? If not, it goes (back) into the register.
-4. **Look sideways.** Does the mechanism behind this root remind you of other kinds of problems? Is there anything else that works by the same principle, for which the same reasoning gives a fix, or one mechanism for all? Look for them in the code. (Appendix, "Why look sideways, and at the skeleton")
+4. **Look sideways.** Does the mechanism behind this root remind you of other kinds of problems? Is there anything else that works by the same principle, for which the same reasoning gives a fix, or one mechanism for all? Look for them in the code, in the debt register and in all problem records. (Appendix, "Why look sideways, and at the skeleton")
 5. **The skeleton: what the other four lead to.** What in it makes this kind of problem possible at all: a mechanism that is missing, one that is there and was passed by, one that is wrong? Then describe the simplest structure in which it could not arise: what would go, what would come. This is answered for every problem; whether it is worth building is the next step's question. (Appendix, "Why look sideways, and at the skeleton")
 
 ### Where it is written
 
 Two files, one number: what was seen, into the problem record, and only that: no cause, no fix, no word that leads toward either; the tracing, into the root-cause record. They are two files so that the review can read the problem alone and trace it blind, to a root and to a fix of its own, before reading yours (4.2).
+
+**Each window has a pair of its own and writes in no other.** So no number is taken twice, and the discussion window has not read the work window's tracings when it traces blind. The work window counts 1, 2, 3; the discussion window P1, P2, P3, and what the user or another AI finds goes there.
 
 ### What to do about it
 
@@ -97,7 +99,7 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 
 **2.2** Have an uninvolved subagent read it as the one who must build from it. Tell it to read `tracing.md` of this skill (give its path), and to trace each problem it finds before it lists it: a question with its root, what else comes from that root, then what it proposes.
 
-**2.3** Trace its questions again yourself before the plan is touched, and write them into the two records, those you will not take too; so also what you ran into yourself while designing, and what another AI found in the plan. Several questions with one root are one change at that root, not an answer each. Then: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
+**2.3** Trace its questions again yourself before the plan is touched, and write them into your two records, those you will not take too; so also what you ran into yourself while designing, and what another AI found in the plan. Several questions with one root are one change at that root, not an answer each. Then: where the plan can answer from what is decided, improve the plan; where the user must decide, go back to 1.2. Repeat until the subagent could start without asking anything.
 
 ### 3. Building (work window)
 
@@ -113,13 +115,13 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Once the code is written, disable each behaviour the tests cover, one at a time, and see its test fail.
 - Before saying it is done, run it yourself and read the result.
 
-**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing, and write it into the two records. **Both entries MUST be written and committed before the fix is begun**, in the files or as a draft: the tracing is what you think with, not a report of a fix already made.
+**3.4 A problem turns up: stop and trace it.** Something behaves otherwise than the plan or you expected, an existing part breaks, a tool acts unexpectedly. Every problem counts, however small: none is passed over because it looks too small to record. Before any fix, trace it by all five steps of the chapter Tracing, and write it into your two records. **Both entries MUST be written and committed before the fix is begun**, in the files or as a draft: the tracing is what you think with, not a report of a fix already made.
 
-**3.5 Fix**, once the tracing of 3.4 is committed, by what it found, the same-principle cases included. Record each fix in the root-cause record as you go, under its tracing (not in the problem record: a fix read first leads the reviewer as a tracing would). A new problem while fixing: back to 3.4, in the same two records (one pair per piece of work).
+**3.5 Fix**, once the tracing of 3.4 is committed, by what it found, the same-principle cases included. Record each fix in the root-cause record as you go, under its tracing (not in the problem record: a fix read first leads the reviewer as a tracing would). A new problem while fixing: back to 3.4, in the same two records.
 
 **3.6 Ask** where you are not sure enough to change something, or where only the user can decide: stop and ask as 1.2 says.
 
-**3.7 Check against the plan.** When everything is built and passes, an uninvolved subagent compares the code with the plan: missing or half done, done but not asked for, done wrong, each quoting the line of the plan. The work window does not stop to wait for a review: it traces each finding (3.4), fixes it (3.5), and records each one in the two records: the finding in the problem record, its tracing and what was changed in the root-cause record. Then the check is run again on what changed, by a subagent that has not seen it before. What only the user can decide goes to 3.6.
+**3.7 Check against the plan.** When everything is built and passes, an uninvolved subagent compares the code with the plan: missing or half done, done but not asked for, done wrong, each quoting the line of the plan. **What it finds is a problem like any other: back to 3.4, each one recorded and traced, and only then fixed (3.5).** The work window does not stop to wait for a review. Then the check is run again on what changed, by a subagent that has not seen it before. What only the user can decide goes to 3.6.
 
 **3.8 Report**, briefly, in the conversation; hand over the problem record, the root-cause record and the work record:
 - What was built, and what you ran into.
@@ -128,7 +130,6 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 - Where the result differs from the plan; if nowhere, "checked item by item, no differences".
 - Which documents you wrote or updated, and where.
 - How it was verified: on the real device or service, only in tests, or not at all. How the user can check it by using it.
-- What you got wrong yourself.
 - Problems you saw elsewhere, outside this work.
 - Questions for the user, as 1.2 says.
 
@@ -136,9 +137,9 @@ No jargon: what the user cannot understand, they cannot decide. Best give an exa
 
 **4.1** The user checks that the flow above was followed; whatever is missing goes back to the work window (step 5).
 
-**4.2** The discussion window checks that everything was done and that the documents are right. For the problems it reads the problem record first and traces each one itself, to a root and to what it would do, without the root-cause record; only then it reads the root-cause record and compares: did each tracing reach the root, does each fix follow from the root. What the review finds itself, or a subagent or another AI, goes into the two records as well, traced like the rest, whether or not it is taken.
+**4.2** The discussion window checks that everything was done and that the documents are right. For the problems it reads the problem record first and traces each one itself, to a root and to what it would do, without the root-cause record; only then it reads the root-cause record and compares: did each tracing reach the root, does each fix follow from the root. What the review finds itself, or a subagent or another AI, goes into the discussion window's two records, traced like the rest, whether or not it is taken.
 
-**The sweep.** Then all problems of the piece are laid side by side, with those that were left in earlier pieces, and one question is asked of them together: what in the skeleton lets these happen? Those that meet in one place are one flaw of the skeleton, however small or rare each of them is. An uninvolved subagent does the same from the problem records alone, before it sees yours. What is found goes to the user as a change to the skeleton: what it would take away, what it would add. This is what the records are kept for. Cases worth keeping go to the collection of cases (`editing.md`).
+**The sweep.** Then all problems of the piece, out of both windows' problem records, are laid side by side, with those that were left in earlier pieces, and one question is asked of them together: what in the skeleton lets these happen? Those that meet in one place are one flaw of the skeleton, however small or rare each of them is. An uninvolved subagent does the same from the problem records alone, before it sees yours. What is found goes to the user as a change to the skeleton: what it would take away, what it would add. This is what the records are kept for. Cases worth keeping go to the collection of cases (`editing.md`).
 
 **4.3** The user and the discussion window decide what happens to what is left; back to 1.1.
 
